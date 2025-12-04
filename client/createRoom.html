@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>방 만들기</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lobby.css"/>
+  <link rel="stylesheet" href="createRoom.css"/>
+  <script defer src="createRoom.js"></script>
+</head>
+<body>
+  <header>
+    <h1>🧱 방 만들기</h1>
+    <p>새 테트리스 방을 만들고 친구를 초대하세요.</p>
+  </header>
+
+  <main>
+    <section class="lobby-container">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>방 정보</h2>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:10px;">
+          <div class="nick-box">
+            <label for="cr-nick">닉네임</label>
+            <input id="cr-nick" placeholder="예: TetrisKing" />
+          </div>
+
+          <div class="nick-box">
+            <label for="cr-room">방 ID</label>
+            <input id="cr-room" placeholder="예: my-room-1" />
+          </div>
+
+          <div class="cr-actions">
+            <button id="cr-cancel">취소</button>
+            <button id="cr-create">방 만들기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>멀티 플레이 테트리스 방 만들기</small>
+  </footer>
+</body>
+</html>

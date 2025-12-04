@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>테트리스 로비</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="lobby.css" />
+  <script type="module" src="lobby.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>🎮 TETRIS LOBBY</h1>
+    <p>닉네임을 확정한 뒤, 방을 선택하거나 새 방을 만들어 보세요.</p>
+  </header>
+
+  <main>
+    <section class="lobby-container">
+      <div class="top-bar">
+        <div class="nick-box">
+          <label for="nickname">닉네임</label>
+          <div class="nick-row">
+            <input id="nickname" placeholder="예: TetrisKing" />
+            <button id="nickConfirmBtn">확인</button>
+          </div>
+          <span id="nickStatus" class="nick-status">
+            닉네임을 입력한 뒤 확인을 눌러주세요.
+          </span>
+        </div>
+        <div class="top-actions">
+          <button id="createRoomBtn" disabled>방 만들기</button>
+        </div>
+      </div>
+
+      <div id="placeholderMessage" class="placeholder">
+        닉네임을 입력하고 <b>확인</b>을 누르면 방 목록이 표시됩니다.
+      </div>
+
+      <div id="listsWrapper" class="lists-wrapper hidden">
+        <section class="panel room-panel">
+          <div class="panel-head">
+            <h2>방 목록</h2>
+            <button id="refreshRoomsBtn">↻ 새로고침</button>
+          </div>
+          <ul id="roomList" class="list"></ul>
+          <div class="panel-footer">
+            <button id="joinRoomBtn" disabled>선택한 방 입장</button>
+          </div>
+        </section>
+
+        <section class="panel player-panel">
+          <div class="panel-head">
+            <h2>플레이어 목록</h2>
+            <span id="selectedRoomLabel" class="room-label">
+              방이 선택되지 않았습니다
+            </span>
+          </div>
+          <ul id="playerList" class="list"></ul>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button id="backMainBtn">← 메인 화면으로</button>
+    <small>멀티 플레이 테트리스 로비</small>
+  </footer>
+</body>
+</html>

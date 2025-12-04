@@ -1,0 +1,37 @@
+/* ---------- createRoom 버튼 스타일 ---------- */
+.cr-actions{
+  display:flex;
+  gap:8px;
+  justify-content:flex-end;
+  margin-top:8px;
+}
+
+.cr-actions button{
+  padding:8px 12px;
+  font-size:10px;
+  border-radius:10px;
+  border:0;
+  cursor:pointer;
+  transition:.2s;
+  font-family:'Press Start 2P','Noto Sans KR',system-ui,sans-serif;
+}
+
+/* 방 만들기(파란 버튼) */
+#cr-create{
+  background:linear-gradient(180deg,var(--accent) 0%,#1553b7 100%);
+  color:#fff;
+  box-shadow:0 0 10px rgba(31,111,235,.35);
+}
+#cr-create:hover{
+  transform:translateY(-2px);
+}
+
+/* 취소(어두운 버튼) */
+#cr-cancel{
+  background:#111827;
+  border:1px solid #223045;
+  color:var(--text);
+}
+#cr-cancel:hover{
+  background:#182132;
+}

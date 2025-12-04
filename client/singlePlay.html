@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>싱글 플레이 테트리스</title>
+
+  <!-- 네온/레트로 느낌 폰트 (선택) -->
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="singlePlay.css" />
+  <script type="module" src="singlePlay.js" defer></script>
+</head>
+<body>
+  
+    <header>
+        <h1>🎮 싱글 플레이</h1>
+        <p>← → 이동 | ↑ 회전 | ↓ 빠르게 내리기 | 스페이스 하드드롭</p>
+    </header>
+    <main>
+        <section class="game-container">
+            <canvas id="board" width="300" height="600"></canvas>
+            <div class="hud">
+                <div>점수: <span id="score">0</span></div>
+                <div>레벨: <span id="level">1</span></div>
+                <div>줄: <span id="lines">0</span></div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <button id="backBtn" onclick="main()">← 메인으로</button>
+    </footer>
+
+  
+</body>
+</html>

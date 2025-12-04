@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>멀티 플레이 테트리스</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="multiPlay.css" />
+  <script type="module" src="multiPlay.js" defer></script>
+</head>
+<body>
+  <!-- 게임 결과 모달 -->
+  <div id="resultModal" class="result-modal hidden">
+    <div class="result-modal-content">
+      <h2>게임이 종료되었습니다</h2>
+      <p>승리자 닉네임 : <span id="winnerName">-</span></p>
+      <p>패배자 닉네임 : <span id="loserName">-</span></p>
+
+      <div class="result-buttons">
+        <button id="rematchBtn">다시하기</button>
+        <button id="exitBtn">나가기</button>
+      </div>
+    </div>
+  </div>
+  <header>
+    <h1>🕹️ 멀티 플레이</h1>
+    <p>왼쪽은 내 플레이, 오른쪽은 상대 플레이 화면입니다.</p>
+
+    <div class="room-controls">
+      <!-- URL 파라미터로 room/name을 넘기므로 여기선 준비 버튼만 사용 -->
+      <!-- <input id="roomId" placeholder="방 ID" />
+      <input id="playerName" placeholder="닉네임" />
+      <button id="joinBtn">입장</button> -->
+      <button id="readyBtn" disabled>준비</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="arena">
+      <!-- 내 화면 -->
+      <article class="panel">
+        <div class="panel-head">
+          <h2>YOU</h2>
+          <div class="status" id="myStatus">대기중</div>
+        </div>
+
+        <div id="opQuickMsg" class="quick-bubble"></div>
+
+        <div class="board">
+          <canvas id="myBoard" width="300" height="600"></canvas>
+        </div>
+
+        <div class="hud">
+          <div>점수: <span id="myScore">0</span></div>
+          <div>레벨: <span id="myLevel">1</span></div>
+          <div>줄: <span id="myLines">0</span></div>
+        </div>
+      </article>
+
+      <!-- 상대 화면 -->
+      <article class="panel">
+        <div class="panel-head">
+          <h2>OPPONENT</h2>
+          <div class="status" id="opStatus">대기중</div>
+        </div>
+
+        <!-- 🔥 상대 말풍선 출력 위치 -->
+        <div id="opQuickMsg" class="quick-bubble"></div>
+
+        <div class="board">
+          <canvas id="opBoard" width="300" height="600"></canvas>
+        </div>
+
+        <div class="hud">
+          <div>점수: <span id="opScore">0</span></div>
+          <div>레벨: <span id="opLevel">1</span></div>
+          <div>줄: <span id="opLines">0</span></div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <button id="backBtn">← 메인으로</button>
+  </footer>
+</body>
+</html>
